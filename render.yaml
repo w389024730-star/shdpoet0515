@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: tiktok-python-1
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: FACEBOOK_COOKIE
+        sync: false
+
+    # Free instances do not support persistent disks, so SQLite history under
+    # DATA_DIR is ephemeral on the free plan. For persistent history, switch
+    # plan to starter and uncomment the disk block below before creating the
+    # service.
+    # disk:
+    #   name: tracker-data
+    #   mountPath: /var/data
+    #   sizeGB: 5
